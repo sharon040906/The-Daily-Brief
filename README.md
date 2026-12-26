@@ -79,42 +79,75 @@ streamlit run dashboard.py --server.address 0.0.0.0
 ## Limitations
 - The dashboard uses HTTP and has no sign-in.
 
-  ## Screenshots
+  ## Project Screenshots
 
-### 1. Dashboard — Initial View
-### Dashboard — News Feed
-The dashboard displays live headlines after a valid API key is generated, with category filters and a refresh option.
-![Dashboard showing news headlines](screenshots/01-dashboard.png)
+### 1. Dashboard
+The front page displays live news headlines, category filters, and request statistics.
 
-### 2. API Control Room — Generate Key
-A user enters a username to generate a user-specific API key for the gateway.
-![API key generation](screenshots/02-generate-key.png)
+![Dashboard](Dashboard.png)
 
-### 3. Valid Request — 200 OK
-A request with a valid API key and supported category returns news data successfully.
-![Successful request](screenshots/03-valid-request.png)
+### 2. API Control Room
+Generate a unique API key and submit requests to the gateway for validation.
 
-### 4. Missing API Key — 401 Unauthorized
-A request without an API key is rejected as unauthorized.
-![Missing API key](screenshots/04-missing-key.png)
+![API Control Room](API%20Control%20Room.png)
 
-### 5. Invalid JSON Body — 400 Bad Request
-A request with malformed JSON is rejected because the body cannot be parsed.
-![Invalid JSON](screenshots/05-invalid-json.png)
+### 3. Valid API Key and Input
+A valid API key and supported category are accepted, returning a successful 200 OK response.
 
-### 6. Rate Limit Exceeded — 429 Too Many Requests
-The gateway rejects a request after the user exceeds five requests within a 60-second window.
-![Rate limit response](screenshots/06-rate-limit.png)
+![Valid API and Input](Valid%20API%20and%20Input.png)
+
+### 4. Missing API Key
+Requests without an API key are rejected with a 401 Unauthorized response.
+
+![No API Key](No%20API%20Key.png)
+
+### 5. Invalid JSON Input
+An invalid request body is rejected with a 400 Bad Request response.
+
+![Invalid JSON](Invalid%20JSON.png)
+
+### 6. Rate Limiting
+Requests exceeding the permitted limit receive a 429 Too Many Requests response.
+
+![Rate Limit](Rate%20Limit.png)
 
 ### 7. Activity Log
-The activity log displays recent requests and registered users, with CSV export options for both tables.
-![Activity log](screenshots/07-activity-log.png)
+The activity log records request outcomes, users, and timestamps, with CSV export support.
+
+![Activity Log](Activity%20Log.png)
 
 ### 8. Analytics
-The user-wise table and bar graph summarize successful, invalid, unauthorized and rate-limited requests.
-![User activity analytics](screenshots/08-analytics.png)
+The analytics page summarizes request activity and response outcomes across users.
+
+![Analytics](Analytics.png)
 
 
+## AWS Infrastructure
+
+### Amazon EC2
+Hosts the Streamlit dashboard.
+
+![EC2](AWS%20EC2%20instance.png)
+
+### AWS Lambda
+Runs the FastAPI gateway and processes incoming requests.
+
+![Lambda](Lambda.png)
+
+### Amazon DynamoDB
+Stores API key records, request counters, and activity logs.
+
+![DynamoDB](Dynamo%20db.png)
+
+### AWS IAM
+Controls service permissions using IAM roles and policies.
+
+![IAM](IAM.png)
+
+### Amazon CloudWatch
+Provides monitoring and server-side logs for the gateway.
+
+![CloudWatch](Cloudwatch.png)
   Demo Video: https://drive.google.com/file/d/18bh3Uhd3LMA4q9JwU2NotkgQIDpt5mcZ/view?usp=drive_link
 - Anyone can request a key; key creation is rate limited by IP.
 
