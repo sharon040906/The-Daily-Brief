@@ -78,6 +78,8 @@ streamlit run dashboard.py --server.address 0.0.0.0
 
 ## Limitations
 - The dashboard uses HTTP and has no sign-in.
+
+  Demo Video: https://drive.google.com/file/d/18bh3Uhd3LMA4q9JwU2NotkgQIDpt5mcZ/view?usp=drive_link
 - Anyone can request a key; key creation is rate limited by IP.
 
 ## Security
